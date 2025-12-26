@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8.7: Sharing Day 2 + Course Reflection - Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .lesson-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .final-badge {
+            display: inline-block;
+            background: #ffc107;
+            color: #1a237e;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            color: #1a237e;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #1a237e;
+        }
+        .section h3 {
+            color: #3949ab;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background: #e8eaf6;
+            border-left: 4px solid #3949ab;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box h4 {
+            color: #1a237e;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 {
+            color: #e65100;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip-box h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .script-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .script-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: #1a237e;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .celebration-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .celebration-box h4 {
+            color: #f57f17;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .callout-box {
+            background: #e8eaf6;
+            border: 2px solid #1a237e;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .callout-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a237e;
+            margin: 0;
+        }
+        .timing-table td:first-child {
+            width: 100px;
+            font-weight: bold;
+            color: #1a237e;
+        }
+        blockquote {
+            background: #f5f5f5;
+            border-left: 4px solid #1a237e;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .closing-box {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .closing-box h4 {
+            color: #c2185b;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Lesson 8.7: Sharing Day 2 + Course Reflection</h1>
+            <div class="subtitle">Teacher's Guide</div>
+            <span class="lesson-info">Project Day | Chapter 8: Looking Forward | ~50 minutes</span>
+            <span class="final-badge">FINAL LESSON</span>
+            <nav class="nav-buttons">
+                <a href="#overview">Overview</a>
+                <a href="#preparation">Preparation</a>
+                <a href="#facilitation">Facilitation</a>
+                <a href="#challenges">Challenges</a>
+                <a href="#" onclick="window.print(); return false;" style="background: rgba(255,255,255,0.3);">Print</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>Lesson Overview</h2>
+
+                <h3>Purpose</h3>
+                <p>This is the final lesson of the course. It has two parts: first, the remaining students present their creative work (same celebration format as Lesson 8.6); then, the class steps back to reflect on the course as a whole. The lesson ends with closing words that honor what students have learned and built.</p>
+
+                <div class="callout-box">
+                    <p>This lesson should feel like an ending: celebration of the final presenters, collective reflection, and meaningful closure.</p>
+                </div>
+
+                <h3>Two-Part Structure</h3>
+                <table>
+                    <tr>
+                        <th>Part</th>
+                        <th>Focus</th>
+                        <th>Approximate Time</th>
+                    </tr>
+                    <tr>
+                        <td>Part 1</td>
+                        <td>Sharing Day 2: Remaining presentations with appreciation</td>
+                        <td>20-30 min (varies by class size)</td>
+                    </tr>
+                    <tr>
+                        <td>Part 2</td>
+                        <td>Course Reflection: Small groups, whole class, closing</td>
+                        <td>20-25 min</td>
+                    </tr>
+                </table>
+
+                <h3>What Makes This Lesson Different</h3>
+                <p>Unlike other lessons, this one requires you to manage two distinct activities and ensure adequate time for both. The reflection portion is essential: it gives students space to synthesize what they have learned and provides meaningful closure to the course. Do not let presentations run so long that reflection gets squeezed out.</p>
+
+                <div class="highlight-box">
+                    <h4>Connection to Course Arc</h4>
+                    <p>Students have spent the course learning about AI: how it works, what it can do, how to verify claims, how to maintain authentic voice, how to think about uncertain futures, and how power operates around AI systems. The creative project brought these ideas together through practice. Now they articulate what they are taking with them. This is the synthesis moment for the entire course.</p>
+                </div>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>Preparation</h2>
+
+                <h3>Before Class</h3>
+                <ul>
+                    <li>Confirm which students are presenting today (those who did not present in 8.6)</li>
+                    <li>Calculate time available for presentations vs. reflection</li>
+                    <li>Prepare small group assignments (groups of 3-4) for reflection activity</li>
+                    <li>Review closing script and adapt to your voice</li>
+                    <li>Consider what personal observations you want to share about the class</li>
+                    <li>Have field journals ready for final entry</li>
+                </ul>
+
+                <h3>Time Management Planning</h3>
+                <p>This is the most important preparation task. You must balance presentations with reflection.</p>
+                
+                <p><strong>Calculate your time:</strong></p>
+                <ul>
+                    <li>Total class time: ~50 minutes</li>
+                    <li>Opening + transitions: ~5 minutes</li>
+                    <li>Course reflection (Part 2): ~20 minutes minimum</li>
+                    <li>Remaining for presentations: ~25 minutes</li>
+                </ul>
+
+                <p>If you have many presenters remaining, you may need to:</p>
+                <ul>
+                    <li>Shorten time per presenter</li>
+                    <li>Limit appreciation to one comment per presenter</li>
+                    <li>Move quickly between presenters</li>
+                </ul>
+
+                <div class="warning-box">
+                    <h4>Protect the Reflection Time</h4>
+                    <p>It is tempting to let presentations run long, especially on the final day. Resist this. The course reflection is what gives students closure and helps them synthesize their learning. A rushed reflection undermines the entire ending. If necessary, keep presentations brief to preserve reflection time.</p>
+                </div>
+
+                <h3>Small Group Assignments</h3>
+                <p>For the reflection activity, students will discuss in groups of 3-4. You can:</p>
+                <ul>
+                    <li>Assign groups in advance (ensures good mix)</li>
+                    <li>Let students form their own groups (faster, but may cluster)</li>
+                    <li>Use existing table groups or seating arrangements</li>
+                </ul>
+                <p>Whatever method you choose, be ready to form groups quickly so you do not lose reflection time.</p>
+
+                <h3>Your Closing Words</h3>
+                <p>The lesson includes a suggested closing script, but this is your chance to speak personally to your students about their journey. Consider:</p>
+                <ul>
+                    <li>Something specific you noticed about this particular class</li>
+                    <li>A moment from the course that stood out to you</li>
+                    <li>What you hope they carry forward</li>
+                </ul>
+                <p>The suggested script is a starting point. Adapt it to your voice and your class.</p>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>Facilitation Guide</h2>
+
+                <h3>Timing Overview</h3>
+                <table class="timing-table">
+                    <tr>
+                        <th>Time</th>
+                        <th>Activity</th>
+                    </tr>
+                    <tr>
+                        <td>2-3 min</td>
+                        <td>Opening: Frame the final day</td>
+                    </tr>
+                    <tr>
+                        <td>20-25 min</td>
+                        <td>Part 1: Remaining presentations with appreciation</td>
+                    </tr>
+                    <tr>
+                        <td>2 min</td>
+                        <td>Transition: Thank presenters, shift to reflection</td>
+                    </tr>
+                    <tr>
+                        <td>8-10 min</td>
+                        <td>Small group reflection discussion</td>
+                    </tr>
+                    <tr>
+                        <td>5-7 min</td>
+                        <td>Whole class sharing</td>
+                    </tr>
+                    <tr>
+                        <td>3-5 min</td>
+                        <td>Closing words</td>
+                    </tr>
+                    <tr>
+                        <td>Remaining</td>
+                        <td>Field journal: Final entry</td>
+                    </tr>
+                </table>
+
+                <h3>Opening (2-3 minutes)</h3>
+                
+                <div class="script-box">
+                    <div class="script-label">Opening Frame</div>
+                    <p>"This is our final day together. First, we will hear from the remaining presenters, the same celebration format as yesterday. Then we will step back and reflect on the course as a whole: what you have learned, how your thinking has changed, and what you are taking with you. Let us begin with our final presentations."</p>
+                </div>
+
+                <h3>Part 1: Presentations (20-25 minutes)</h3>
+                
+                <p>Same format as Lesson 8.6:</p>
+                <ul>
+                    <li>Brief introduction of the creative work</li>
+                    <li>Selected excerpt (read or summarized)</li>
+                    <li>One reflection on what they learned</li>
+                    <li>Brief appreciation from audience</li>
+                </ul>
+
+                <p><strong>Your role:</strong></p>
+                <ul>
+                    <li>Keep time firmly. You have less time than yesterday.</li>
+                    <li>Continue modeling appreciative responses</li>
+                    <li>Watch the clock. Protect reflection time.</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>If Running Behind</h4>
+                    <p>If presentations are taking longer than planned:</p>
+                    <ul>
+                        <li>Limit appreciation to one quick comment per presenter</li>
+                        <li>Gently signal time earlier (when 30 seconds remain)</li>
+                        <li>Skip your own comments and let students provide appreciation</li>
+                    </ul>
+                    <p>Do not sacrifice the course reflection. It matters.</p>
+                </div>
+
+                <h3>Transition (2 minutes)</h3>
+
+                <div class="script-box">
+                    <div class="script-label">Transition to Reflection</div>
+                    <p>"Thank you to everyone who shared today and yesterday. We have heard [note something about the variety: different genres, different approaches, different voices]. You have each created something that did not exist before. Now let us step back and reflect on the whole course: what you have learned and what you are taking with you."</p>
+                </div>
+
+                <h3>Part 2: Course Reflection</h3>
+
+                <h4>Small Group Discussion (8-10 minutes)</h4>
+                
+                <p>Form groups of 3-4. Give these three discussion questions:</p>
+                <ol>
+                    <li><strong>What changed?</strong> How is your understanding of AI different now than when the course began? Be specific. What did you think before? What do you think now?</li>
+                    <li><strong>What surprised you?</strong> What did you learn that you did not expect? Could be about AI, about your own thinking, about the creative work, about something else.</li>
+                    <li><strong>What will you carry forward?</strong> What skill, concept, or habit of mind from this course do you expect to actually use? Not what you are "supposed to" take away. What will you actually remember and apply?</li>
+                </ol>
+
+                <p>Tell groups: "Take notes. Each group will share one highlight with the class."</p>
+
+                <p>During group discussion:</p>
+                <ul>
+                    <li>Circulate and listen (but do not dominate conversations)</li>
+                    <li>Gently prompt quiet groups: "What is one thing that changed for you?"</li>
+                    <li>Give a one-minute warning before time is up</li>
+                </ul>
+
+                <h4>Whole Class Sharing (5-7 minutes)</h4>
+
+                <div class="script-box">
+                    <div class="script-label">Whole Class Prompt</div>
+                    <p>"Each group, share one thing that came up in your discussion. Something that felt important, surprising, or worth naming. Listen for patterns. What are we collectively taking away?"</p>
+                </div>
+
+                <p>Go around to each group. Keep responses brief (30-60 seconds per group). You might note patterns or connections you hear across groups.</p>
+
+                <h4>Closing Words (3-5 minutes)</h4>
+
+                <p>This is your moment to close the course. The following script is a starting point. Adapt it to your voice and your class.</p>
+
+                <div class="closing-box">
+                    <h4>Suggested Closing Script</h4>
+                    <p>"You have each created something that did not exist before. You did it in collaboration with AI, but the vision, the voice, the choices: those were yours.</p>
+                    <p>You are leaving this course as people who understand AI differently than most. You know how to ask questions, how to verify claims, how to maintain your voice, how to think structurally about power, and how to collaborate with tools without being replaced by them.</p>
+                    <p>AI will continue to evolve in ways none of us can fully predict. But the frameworks you have developed: verification, authentic voice, structural thinking, knowing when to collaborate and when to work alone. Those remain useful regardless of what the technology does next.</p>
+                    <p>That understanding will matter. In ways you can predict, and ways you cannot.</p>
+                    <p>Thank you for your work this semester. The questions you have engaged do not have final answers. But you now have better ways of asking them."</p>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Making It Personal</h4>
+                    <p>Consider adding something specific to your class:</p>
+                    <ul>
+                        <li>"I was particularly struck by the discussion we had about [specific moment]..."</li>
+                        <li>"Watching you develop your creative projects, I noticed [observation]..."</li>
+                        <li>"This class taught me [something you learned from them]..."</li>
+                    </ul>
+                    <p>Personal observations make the closing feel genuine rather than generic.</p>
+                </div>
+
+                <h3>Field Journal: Final Entry</h3>
+
+                <p>If time remains, have students begin their final field journal entry. If not, assign as homework.</p>
+
+                <p>The four prompts:</p>
+                <ol>
+                    <li><strong>What do you understand now that you did not understand at the start?</strong> Be specific about what changed in your thinking.</li>
+                    <li><strong>What was the most valuable part of the course for you?</strong> Could be a concept, activity, discussion, the creative project, or something else.</li>
+                    <li><strong>What question about AI do you still have?</strong> What remains unresolved, uncertain, or worth continuing to think about?</li>
+                    <li><strong>What will you do differently?</strong> Based on what you learned, how might you approach AI tools, information, or creative work differently going forward?</li>
+                </ol>
+
+                <p>These prompts encourage genuine synthesis, not generic summary. The third question (what question remains) acknowledges that the course opens inquiry rather than closing it.</p>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>Potential Challenges</h2>
+
+                <h3>Challenge: Presentations run long, squeezing reflection time</h3>
+                <p><strong>Response:</strong> This is the most common problem. If you see it happening, take action early: limit appreciation comments, signal time sooner, move quickly between presenters. Do not sacrifice reflection. If necessary, announce: "We need to keep our remaining presentations brief so we have time to reflect together as a class."</p>
+
+                <h3>Challenge: Students are reluctant to share in whole-class discussion</h3>
+                <p><strong>Response:</strong> Call on groups directly: "Group 1, what was one thing that came up for you?" If a group is hesitant, ask a more specific question: "Did anything surprise you?" or "What changed in how you think about AI?" You can also share something you noticed first to model the kind of response you are looking for.</p>
+
+                <h3>Challenge: Reflection discussion stays surface-level</h3>
+                <p><strong>Response:</strong> Push for specificity. If a student says "I learned a lot about AI," ask: "Can you give one specific example of something you learned?" If they say "I will use AI more carefully," ask: "What will that look like in practice?" Gentle probing helps students articulate genuine learning.</p>
+
+                <h3>Challenge: The ending feels rushed</h3>
+                <p><strong>Response:</strong> If you are running out of time, prioritize the closing words over whole-class sharing. A meaningful closing from you is more important than hearing from every group. You can acknowledge: "We are short on time, so let me share some closing thoughts..." Students can complete their field journals as homework.</p>
+
+                <h3>Challenge: Students seem emotional or sad the course is ending</h3>
+                <p><strong>Response:</strong> This is a good sign. It means the course mattered to them. Acknowledge the feeling: "It is okay to feel a little sad. That means this meant something to you. You are taking what you learned with you." Do not rush past the emotion.</p>
+
+                <h3>Challenge: A presenter who did not go yesterday is absent today</h3>
+                <p><strong>Response:</strong> Note the absence and move on. You can arrange for them to present to you privately or submit their work another way. Do not let one absence derail the class flow.</p>
+
+                <h3>Challenge: Students want to talk longer than time allows</h3>
+                <p><strong>Response:</strong> Another good sign. Acknowledge it: "I can see there is more we could discuss. Hold onto that. The questions we have explored do not end when the course ends." Then move to your closing. The desire to continue is a success, not a failure.</p>
+            </section>
+
+            <!-- CLOSING SECTION -->
+            <section id="closing" class="section">
+                <h2>Ending the Course Well</h2>
+
+                <h3>Why the Ending Matters</h3>
+                <p>Research on memory suggests that endings disproportionately shape how we remember experiences. A course that ends well leaves students with a positive, meaningful memory of the whole experience. A course that fizzles out undermines everything that came before.</p>
+
+                <p>Your closing words are a gift to your students. Take them seriously.</p>
+
+                <h3>What Students Should Leave With</h3>
+                <p>By the end of this lesson, students should feel:</p>
+                <ul>
+                    <li><strong>Accomplished:</strong> They created something substantial. They developed understanding.</li>
+                    <li><strong>Equipped:</strong> They have frameworks they can use going forward.</li>
+                    <li><strong>Curious:</strong> Questions remain. Inquiry continues.</li>
+                    <li><strong>Connected:</strong> They shared this experience with their classmates.</li>
+                </ul>
+
+                <h3>The Seven Key Takeaways</h3>
+                <p>Throughout the course, students have learned:</p>
+                <ol>
+                    <li><strong>AI is pattern recognition at scale</strong> with real capabilities and real limitations</li>
+                    <li><strong>Verification matters</strong> because AI can be confidently wrong</li>
+                    <li><strong>Authentic voice is irreplaceable</strong> and requires knowing what makes you "you"</li>
+                    <li><strong>Human-AI collaboration works best</strong> when humans bring genuine input ("gold in, platinum out")</li>
+                    <li><strong>The future is unpredictable</strong> but certain questions help navigate uncertainty</li>
+                    <li><strong>Power shapes outcomes</strong> and structural thinking reveals what individual analysis misses</li>
+                    <li><strong>Knowing when to use AI and when to work alone</strong> is itself a crucial skill</li>
+                </ol>
+
+                <p>You do not need to list these explicitly. But they are the threads that run through the course, and your closing can gesture toward them.</p>
+
+                <div class="celebration-box">
+                    <h4>Celebrate What They Built</h4>
+                    <p>Students have created substantial literary works. They have practiced human-AI collaboration from the inside. They have developed their authentic voices. Whatever else happens, they leave with something they made. Name that. Honor it.</p>
+                </div>
+
+                <h3>After the Course</h3>
+                <p>Consider:</p>
+                <ul>
+                    <li>Collecting field journals for review (understanding student learning)</li>
+                    <li>Asking students to submit final reflections</li>
+                    <li>Creating a class anthology of excerpts (with student permission)</li>
+                    <li>Noting what worked and what you would change for next time</li>
+                </ul>
+
+                <p>The course ends, but your reflection on it can inform future iterations.</p>
+            </section>
+
+            <!-- FIELD JOURNAL SECTION -->
+            <section id="field-journal" class="section">
+                <h2>Field Journal: Final Entry</h2>
+
+                <p>This is the last field journal entry of the course. The prompts are designed to encourage genuine synthesis:</p>
+
+                <ol>
+                    <li><strong>What do you understand now that you did not understand at the start of this course?</strong> Be specific about what changed in your thinking.</li>
+                    <li><strong>What was the most valuable part of the course for you?</strong> This could be a concept, an activity, a discussion, the creative project, or something else.</li>
+                    <li><strong>What question about AI do you still have?</strong> What remains unresolved, uncertain, or worth continuing to think about?</li>
+                    <li><strong>What will you do differently?</strong> Based on what you learned, how might you approach AI tools, information, or creative work differently going forward?</li>
+                </ol>
+
+                <div class="tip-box">
+                    <h4>Why These Prompts Matter</h4>
+                    <ul>
+                        <li><strong>Prompt 1</strong> asks for specific cognitive change, not generic learning claims</li>
+                        <li><strong>Prompt 2</strong> lets students identify what mattered most to them (useful feedback for you)</li>
+                        <li><strong>Prompt 3</strong> acknowledges that inquiry continues; the course opens questions rather than closing them</li>
+                        <li><strong>Prompt 4</strong> pushes toward application and behavior change</li>
+                    </ul>
+                </div>
+
+                <p>If students complete this as homework, consider reading them. Their responses will tell you what landed and what did not.</p>
+            </section>
+
+        </div>
+    </div>
+</body>
+</html>
